@@ -379,21 +379,31 @@ public final class SmartStringUtils {
         boolean upperNext = type == CaseType.PASCAL;
         boolean firstWord = true;
 
-        char sep = switch (type) {
-            case SNAKE, UPPER_SNAKE -> '_';
-            case KEBAB -> '-';
-            case DOT -> '.';
-            case SENTENCE_LOWER -> ' ';
-            default -> 0;
-        };
+        char sep;
+        switch (type) {
+            case SNAKE:
+            case UPPER_SNAKE:
+                sep = '_';
+                break;
+            case KEBAB:
+                sep = '-';
+                break;
+            case DOT:
+                sep = '.';
+                break;
+            case SENTENCE_LOWER:
+                sep = ' ';
+                break;
+            default:
+                sep = 0;
+        }
 
         for (int i = 0; i < len; i++) {
             char c = input.charAt(i);
 
             if (isSeparator(c)) {
                 upperNext = true;
-
-                if (sep != 0 && !sb.isEmpty() && sb.charAt(sb.length() - 1) != sep) {
+                if (sep != 0 && sb.length() > 0 && sb.charAt(sb.length() - 1) != sep) {
                     sb.append(sep);
                 }
                 continue;

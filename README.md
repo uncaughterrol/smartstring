@@ -1,6 +1,6 @@
 # SmartString
 
-![Java](https://img.shields.io/badge/Java-8+-orange)
+![Java](https://img.shields.io/badge/Java-11+-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Lightweight](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![Maven Central](https://img.shields.io/maven-central/v/io.github.uncaughterrol/smartstring)
